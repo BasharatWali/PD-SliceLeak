@@ -25,3 +25,5 @@ checkpoints/
 
 # Local reference copy of the benchmark paper (uploaded to Google Classroom instead)
 Benchmark_Paper_*.pdf
+docs/proposal/PROPOSAL.tex
+docs/proposal/references.bib
