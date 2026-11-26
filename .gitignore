@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Data and model outputs (never commit MRI data)
+data/
+*.nii
+*.nii.gz
+outputs/
+checkpoints/
+*.pt
+*.pth
+
+# LaTeX build files
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+*.synctex.gz
+
+# Local reference copy of the benchmark paper (uploaded to Google Classroom instead)
+Benchmark_Paper_*.pdf
