@@ -27,3 +27,13 @@ checkpoints/
 Benchmark_Paper_*.pdf
 docs/proposal/PROPOSAL.tex
 docs/proposal/references.bib
+
+# PPMI data and search exports (PPMI data use agreement: never share or publish)
+Dataset/
+*.dcm
+
+# Local archives
+*.zip
+
+# Editable-install metadata
+*.egg-info/

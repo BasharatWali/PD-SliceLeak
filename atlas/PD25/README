@@ -1,0 +1,51 @@
+This set of multi-contrast population-averaged PD brain atlas contains 5 
+different image contrasts:  T1w ( FLASH & MPRAGE), T2*w, T1–T2* fusion, phase, 
+and an R2* map). Probabilistic tissue maps of whiter matter, grey matter, and 
+cerebrospinal fluid are provided for the atlas. We also manually segmented eight 
+subcortical structures: caudate nucleus, putamen, globus pallidus internus and 
+externus (GPi & GPe), thalamus, STN, substantia nigra (SN), and the red nucleus 
+(RN). Lastly, a co-registered histology-derived digitized atlas containing 123 
+anatomical structures is included.
+
+We employed a novel T1–T2* fusion MRI that visualizes both cortical and 
+subcortical structures to drive groupwise registration to create co-registered 
+multi-contrast  unbiased templates from 25 PD patients that later went for the 
+STN deep brain stimulation procedure. The finished atlas is in ICBM152 space. 
+Three different resolutions are provided: 1×1×1 mm, 0.5×0.5×0.5 mm, and 
+sectional 0.3×0.3×0.3 mm.
+
+
+The included files are as follows:
+R2* map: PD25-R2starmap-atlas-{0.3mm, 0.5mm, 1mm}
+phase map: PD25-phase-atlas-{0.3mm, 0.5mm, 1mm}
+MPRAGE T1: PD25-T1MPRAGE-template-{0.3mm, 0.5mm. 1mm}
+FLASH T1: PD25-T1GRE-template-{0.3mm, 0.5mm, 1mm}
+T2*w: PD25-T2star-template-{0.3mm, 0.5mm, 1mm}
+T1-T2* fusion: PD25-fusion-template-{0.3mm, 0.5mm, 1mm}
+
+Brain masks: PD25-atlas-mask-{0.3mm, 0.5mm, 1mm}
+Probabilistic brain tissue maps: PD25-{WM,GM,CSF}-tissuemap
+8 subcortical structure segmentation: PD25-subcortical-1mm
+High resolution midbrain nuclei manual segmentation: PD25-midbrain-0.3mm
+Co-registered histological atlas:  PD25-histo-{0.3mm, 1mm}
+
+midbrain labels: PD25-midbrain-labels.txt 
+Subcortical labels: PD25-subcortical-labels.txt
+Histological labels: PD25-histo-labels.txt
+
+
+
+Publications:
+
+For the methods used, and to use the atlas for research purposes, please cite the following articles:
+1. Y. Xiao, V. Fonov, S. Beriault, F.A. Subaie, M.M. Chakravarty, A.F. Sadikot, 
+G. Bruce Pike, and D. Louis Collins, “Multi-contrast unbiased MRI atlas of a 
+Parkinson's disease population,” International Journal of Computer-Assisted 
+Radiology and Surgery, vol. 10(3), pp. 329-341, 2015.
+
+2. Y. Xiao, S. Beriault, G. Bruce Pike, and D. Louis Collins, "Multicontrast 
+multiecho FLASH MRI for targeting the subthalamic nucleus," Magnetic Resonance 
+Imaging, vol. 30, pp. 627-640, 2012.
+
+
+

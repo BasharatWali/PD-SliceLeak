@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdsliceleak"
+version = "0.1.0"
+description = "Slice-level leakage and sex shortcuts in 2D MRI classification of Parkinson's disease"
+authors = [{ name = "Basharat Ali" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib", "nibabel"]
+
+[project.optional-dependencies]
+# antspyx 0.6.3 has wheels for Python 3.8-3.13 only
+preprocess = ["antspyx==0.6.3", "pyrobex", "dcm2niix", "pydicom"]
+train = ["torch"]
+dev = ["pytest", "ipykernel", "nbformat"]
+
+[tool.setuptools]
+packages = ["pdsliceleak"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
