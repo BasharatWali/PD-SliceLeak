@@ -37,3 +37,7 @@ Dataset/
 
 # Editable-install metadata
 *.egg-info/
+
+# Drive copy of the repo: PPMI slice data and per-subject predictions stay private
+slices/
+results/**/test_predictions_*.csv
