@@ -1,0 +1,25 @@
+{
+  "split": "slice",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train": {
+    "lr": 0.0003,
+    "batch_size": 256,
+    "max_epochs": 500,
+    "patience": 50,
+    "dropout": 0.3,
+    "img_size": 64,
+    "monitor": "val_loss",
+    "device": "auto",
+    "log_every": 25
+  },
+  "model": {
+    "dropout": 0.3,
+    "img_size": 64
+  }
+}
