@@ -7,7 +7,7 @@ This project reproduces and extends Hussain et al., "A swin transformer and CNN 
 The paper reports 96% accuracy with a slice-level data split. This project first reproduces that result. It then checks how much of the accuracy survives a subject-level split, and whether the remaining accuracy beats a sex-only baseline, on PPMI 3D T2-FLAIR MRI (231 subjects: 124 PD, 107 controls).
 
 - Proposal: [PROPOSAL.md](PROPOSAL.md) (PDF: [docs/proposal/PROPOSAL.pdf](docs/proposal/PROPOSAL.pdf))
-- Status: preprocessing pipeline, TransPD-Net and tests implemented; reproduction runs pending
+- Status: Table 6 reproduced with the slice-level split (accuracy 96.0 ± 1.5% over 5 seeds; paper 96%; results in [`results/table6`](results/table6)); subject-level extension ready to run
 - Data: [PPMI](https://www.ppmi-info.org) (access by application). Under the PPMI data use agreement, no MRI data, derived images or notebook outputs showing scans are stored in this repository.
 
 ## Setup
@@ -32,8 +32,9 @@ python scripts/get_pd25.py atlas/PD25   # MNI PD25 atlas files (CC BY-NC-SA 3.0)
 | 5 axial slices per subject at the substantia nigra | laptop | `pdsliceleak/slices.py` |
 | Slice-level (paper) and subject-level splits | Colab | `pdsliceleak/splits.py` |
 | TransPD-Net, training, metrics | Colab | `pdsliceleak/model.py`, `pdsliceleak/train.py` |
+| Subject-level CV, random-label control, sex-only baseline, sex probe, per-sex metrics | Colab | `pdsliceleak/experiments.py` |
 
-Notebooks: [`notebooks/01_preprocessing.ipynb`](notebooks/01_preprocessing.ipynb) (laptop) and [`notebooks/02_reproduce_table6.ipynb`](notebooks/02_reproduce_table6.ipynb) (Colab).
+Notebooks: [`01_preprocessing`](notebooks/01_preprocessing.ipynb) (laptop), [`02_reproduce_table6`](notebooks/02_reproduce_table6.ipynb) (Colab) and [`03_subject_split_extension`](notebooks/03_subject_split_extension.ipynb) (Colab).
 
 ## Tests
 
@@ -41,6 +42,6 @@ Notebooks: [`notebooks/01_preprocessing.ipynb`](notebooks/01_preprocessing.ipynb
 python -m pytest -q
 ```
 
-Tests cover model output and feature shapes, that no subject appears in two splits of the subject-level split, slice extraction and NIfTI conversions between nibabel and ANTsPy. They use synthetic data only.
+Tests cover model output and feature shapes, that no subject appears in two splits (subject-level split and every cross-validation fold), the random-label control, the sex-only baseline and probe, slice extraction and NIfTI conversions between nibabel and ANTsPy. They use synthetic data only.
 
 Author: Basharat Ali · Advanced Python Capstone (Track A), NUST
