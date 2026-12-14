@@ -115,3 +115,14 @@ def test_sex_baseline_on_folds():
     res = ex.sex_baseline(meta, folds)
     assert len(res) == 5 and res["accuracy"].between(0, 1).all()
     assert np.allclose(res["accuracy"], res["subj_accuracy"])  # same prediction for all slices of a subject
+
+
+def test_corrected_ttest_is_more_conservative():
+    from scipy import stats
+    rng = np.random.default_rng(0)
+    d = rng.normal(0.03, 0.05, 25)
+    res = ex.corrected_ttest(d)
+    plain = stats.ttest_1samp(d, 0.0)
+    assert res["n"] == 25 and res["mean"] == pytest.approx(d.mean())
+    assert abs(res["t"]) < abs(plain.statistic) and res["p"] > plain.pvalue
+    assert ex.corrected_ttest(d, test_train_ratio=0.0)["p"] == pytest.approx(plain.pvalue)

@@ -1,0 +1,23 @@
+{
+  "n_splits": 5,
+  "n_repeats": 5,
+  "slice_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "random_label_seed": 0,
+  "train": {
+    "lr": 0.0003,
+    "batch_size": 256,
+    "max_epochs": 500,
+    "patience": 50,
+    "dropout": 0.3,
+    "img_size": 64,
+    "monitor": "val_loss",
+    "device": "auto",
+    "log_every": 0
+  }
+}

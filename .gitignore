@@ -41,3 +41,4 @@ Dataset/
 # Drive copy of the repo: PPMI slice data and per-subject predictions stay private
 slices/
 results/**/test_predictions_*.csv
+docs/

@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from scipy import stats
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 from sklearn.model_selection import train_test_split
@@ -191,6 +192,18 @@ def _split_names(n: int, fold: dict) -> np.ndarray:
 
 
 # ------------------------------------------------------------------ summary
+def corrected_ttest(values, ref: float = 0.0, test_train_ratio: float = 0.25) -> dict:
+    """Corrected resampled t-test (Nadeau & Bengio 2003) for k-fold x r results that share training data.
+
+    `values` are per-run scores or paired differences; tests whether their mean differs from `ref`.
+    The variance is inflated by (1/n + n_test/n_train) instead of 1/n.
+    """
+    x = np.asarray(values, dtype=float)
+    n = len(x)
+    t = (x.mean() - ref) / np.sqrt((1 / n + test_train_ratio) * x.var(ddof=1))
+    return {"mean": x.mean() - ref, "t": t, "p": 2 * stats.t.sf(abs(t), n - 1), "n": n}
+
+
 def mean_sd(df: pd.DataFrame, cols=METRICS) -> pd.Series:
     """'mean ± sd' strings over runs for the given columns."""
     return pd.Series({c: f"{df[c].mean():.3f} ± {df[c].std(ddof=1):.3f}" for c in cols if c in df})
