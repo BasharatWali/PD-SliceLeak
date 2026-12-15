@@ -58,6 +58,41 @@ python scripts/get_pd25.py atlas/PD25   # MNI PD25 atlas files (CC BY-NC-SA 3.0)
 
 Notebooks: [`01_preprocessing`](notebooks/01_preprocessing.ipynb) (laptop), [`02_reproduce_table6`](notebooks/02_reproduce_table6.ipynb) (Colab) and [`03_subject_split_extension`](notebooks/03_subject_split_extension.ipynb) (Colab).
 
+## Project structure
+
+```
+PD-SliceLeak/
+├── pdsliceleak/                  # Python package
+│   ├── convert.py                # DICOM → NIfTI-1 (dcm2niix)
+│   ├── nifti_io.py               # nibabel ↔ ANTsPy conversions
+│   ├── preprocess.py             # N4 bias correction, registration to PD25
+│   ├── batch.py                  # parallel, resumable preprocessing
+│   ├── slices.py                 # 5 axial slices at the substantia nigra
+│   ├── splits.py                 # slice-level and subject-level splits
+│   ├── model.py                  # TransPD-Net (Swin + CNN fusion)
+│   ├── train.py                  # training loop and metrics
+│   └── experiments.py            # subject CV, random labels, sex baseline and probe, t-test
+├── notebooks/
+│   ├── 01_preprocessing.ipynb    # laptop
+│   ├── 02_reproduce_table6.ipynb # Colab
+│   └── 03_subject_split_extension.ipynb  # Colab
+├── scripts/
+│   ├── select_cohort.py          # cohort from the PPMI IDA search export
+│   ├── get_pd25.py               # download the MNI PD25 atlas
+│   └── summarize_results.py      # recompute every reported number
+├── tests/                        # pytest suite (synthetic data only)
+├── results/                      # aggregate results only, no per-subject data
+│   ├── accuracy.png
+│   ├── table6/                   # reproduction: 5 seeds, slice-level split
+│   └── extension/                # subject CV, random labels, sex-only baseline
+├── atlas/PD25/                   # atlas licence, labels and checksums (images downloaded by script)
+├── docs/proposal/PROPOSAL.pdf
+├── PROPOSAL.md
+└── pyproject.toml
+```
+
+PPMI data (`Dataset/`), preprocessed volumes and slices, model weights and per-subject predictions stay local and are git-ignored.
+
 ## Tests
 
 ```bash
