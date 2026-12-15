@@ -8,6 +8,7 @@ The paper reports 96% accuracy with a slice-level data split. This project first
 
 - Proposal: [PROPOSAL.md](PROPOSAL.md) (PDF: [docs/proposal/PROPOSAL.pdf](docs/proposal/PROPOSAL.pdf))
 - Status: complete. Table 6 reproduced with the paper's slice-level split; subject-level extension run (results below and in [`results/`](results))
+- Python skills profile: [Kaggle (basharatwali)](https://www.kaggle.com/basharatwali), public notebooks with write-ups
 - Data: [PPMI](https://www.ppmi-info.org) (access by application). Under the PPMI data use agreement, no MRI data, derived images or notebook outputs showing scans are stored in this repository.
 
 ## Results
@@ -101,4 +102,4 @@ python -m pytest -q
 
 Tests cover model output and feature shapes, that no subject appears in two splits (subject-level split and every cross-validation fold), the random-label control, the sex-only baseline and probe, the corrected t-test, slice extraction and NIfTI conversions between nibabel and ANTsPy. They use synthetic data only.
 
-Author: Basharat Ali · Advanced Python Capstone (Track A), NUST
+Author: Basharat Ali · Advanced Python Capstone (Track A), NUST · [Kaggle](https://www.kaggle.com/basharatwali)
