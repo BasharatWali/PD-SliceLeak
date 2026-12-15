@@ -1,0 +1,24 @@
+# Python 3.10-3.13 (antspyx 0.6.3 has no wheels for 3.14). Versions tested in this project.
+# CPU-only laptop: install torch first with
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# core: splits, experiments, results
+numpy==2.3.5
+pandas==3.1.2
+scipy==1.15.3
+scikit-learn==1.10.0
+matplotlib==3.11.2
+nibabel==5.5.0
+
+# preprocessing: DICOM -> NIfTI, N4, registration, brain extraction
+antspyx==0.6.3
+dcm2niix==1.0.20261029
+pyrobex==0.4.3
+
+# model and training
+torch==2.15.0
+
+# tests, notebooks, notebook output filter
+pytest==9.2.0
+ipykernel==7.4.0
+nbstripout==0.9.2

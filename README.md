@@ -40,7 +40,7 @@ Preprocessing needs Python 3.10–3.13 (ANTsPy 0.6.3 has no wheels for 3.14):
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU-only laptop
-.venv/bin/pip install -e ".[preprocess,train,dev]"
+.venv/bin/pip install -e ".[preprocess,train,dev]"   # or, with the tested versions: pip install -r requirements.txt
 python scripts/get_pd25.py atlas/PD25   # MNI PD25 atlas files (CC BY-NC-SA 3.0)
 ```
 
