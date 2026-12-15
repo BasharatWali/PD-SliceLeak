@@ -31,7 +31,7 @@ All numbers are mean ± SD over runs on the test sets (slice level). Five seeds 
 - **Subject-level split:** accuracy drops by 37.9 percentage points to 0.581. That is no better than the sex-only rule on the same 25 folds (difference −0.016 ± 0.106, corrected resampled t-test p = 0.78; better in 12 of 25 folds).
 - **Sex in the features:** a linear probe recovers sex from the frozen 768-d features with AUC 0.733 ± 0.046 after training and 0.739 ± 0.046 before training. Subject-split accuracy is 0.614 for men and 0.543 for women.
 
-Per-run results, training histories and the summary table: [`results/table6`](results/table6) and [`results/extension`](results/extension). `python scripts/summarize_results.py` recomputes every reported number and test from these files. Per-subject predictions are not published (PPMI data use agreement).
+Per-run results, training histories and the summary table: [`results/table6`](results/table6) and [`results/extension`](results/extension). `python scripts/summarize_results.py` recomputes the main test results and the t-tests from these files. Per-subject predictions are not published (PPMI data use agreement).
 
 ## Setup
 
@@ -80,7 +80,7 @@ PD-SliceLeak/
 ├── scripts/
 │   ├── select_cohort.py          # cohort from the PPMI IDA search export
 │   ├── get_pd25.py               # download the MNI PD25 atlas
-│   └── summarize_results.py      # recompute every reported number
+│   └── summarize_results.py      # recompute the main results and t-tests
 ├── tests/                        # pytest suite (synthetic data only)
 ├── results/                      # aggregate results only, no per-subject data
 │   ├── accuracy.png

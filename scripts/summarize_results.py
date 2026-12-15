@@ -1,4 +1,4 @@
-"""Print every number used in the paper from the aggregate result files (no PPMI data needed).
+"""Print the main test results and t-tests from the aggregate result files (no PPMI data needed).
 
 Usage: python scripts/summarize_results.py
 """
